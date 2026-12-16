@@ -49,13 +49,37 @@
 	color: #333;
 }
 
+/* ---- Season prizes dropdown ---- */
+
+.season-prizes {
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+}
+
+.season-prizes summary {
+	display: inline;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.season-prizes summary:hover {
+	color: #4338ca;
+}
+
+.season-prizes ul {
+	padding-left: 20px;
+}
+
 /* ---- Life List table ---- */
 
 .leaderboard-life-list-table {
 	border-collapse: collapse;
 }
 
-.leaderboard-life-list-table thead th {
+.leaderboard-life-list-table thead th,
+.leaderboard-table thead th,
+.daily-streak-table thead th {
 	padding: 6px 8px;
 	color: #5f6670;
 	font-size: 14px;
@@ -84,6 +108,67 @@
 
 .leaderboard-life-list-table .view-profile {
 	color: #4338ca;
+}
+
+/* ---- Hall of Fame trophies ---- */
+
+.leaderboard-trophies {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 14px;
+	margin-bottom: 20px;
+}
+
+.leaderboard-trophy {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	border: 2px solid #333;
+	border-radius: 10px;
+	background: #fff;
+	color: #333;
+	text-decoration: none;
+}
+
+.leaderboard-trophy:hover,
+.leaderboard-trophy:focus {
+	background: #fff8e1;
+	color: #333;
+}
+
+.leaderboard-trophy__art {
+	flex-shrink: 0;
+	width: 56px;
+	height: 56px;
+	padding: 4px;
+	border: 2px solid #b8860b;
+	border-radius: 6px;
+	background: #fff;
+	object-fit: contain;
+}
+
+.leaderboard-trophy__info {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.3;
+}
+
+.leaderboard-trophy__place {
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #8a6d3b;
+}
+
+.leaderboard-trophy__name {
+	font-weight: 700;
+}
+
+.leaderboard-trophy__meta {
+	font-size: 13px;
+	color: #5f6670;
 }
 
 /* ---- Shared Life List progress bar ---- */
@@ -155,6 +240,10 @@
 }
 
 @media (max-width: 767px) {
+
+	.leaderboard-trophies {
+		grid-template-columns: 1fr;
+	}
 
 	.leaderboard-you-bar {
 		padding: 12px 16px;

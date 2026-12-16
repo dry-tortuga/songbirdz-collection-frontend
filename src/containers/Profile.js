@@ -13,6 +13,12 @@ import FlockProgress from "../components/FlockProgress";
 import { FLOCK_HUES } from "../components/BadgeTile";
 
 import { NUM_SPECIES_TOTAL } from "../constants";
+import {
+	HALL_OF_FAME_CONTRACT_ADDRESS,
+	hallOfFameArtSrc,
+	hallOfFameForAddress,
+	placeLabel,
+} from "../constants/hallOfFame";
 import { ARCHIVE_SEASONS } from "../constants/seasons";
 
 import { useWalletContext } from "../contexts/wallet";
@@ -276,21 +282,6 @@ SpeciesModal.propTypes = {
 	onClose: PropTypes.func.isRequired,
 };
 
-const RareTile = ({ birdId, label }) => (
-	<button
-		type="button"
-		className="rare-tile"
-		title={label}
-		aria-label={label}>
-		<img src={birdImage(birdId)} alt="" loading="lazy" />
-	</button>
-);
-
-RareTile.propTypes = {
-	birdId: PropTypes.number.isRequired,
-	label: PropTypes.string.isRequired,
-};
-
 // Public profile for any address, Base name, or ENS name. `/profile` shows the connected wallet.
 // Shareable deep-links: /profile/<addr>?species=<id> opens that species' details
 const deepLinkedSpeciesId = (() => {
@@ -380,53 +371,10 @@ const Profile = () => {
 			data.states[species.id] === SPECIES_STATE.LEGACY);
 	}, [data]);
 
-	// The user's own birds for their rarest species (up to 3)
-	const rareFinds = useMemo(() => {
-
-		if (!data) { return []; }
-
-		if (!supplyById) {
-			// Without the supply map, fall back to the leaderboard's rarest bird
-			return data.rarestBirdId !== null && data.rarestBirdId !== undefined
-				? [{ birdId: data.rarestBirdId, supply: null }]
-				: [];
-		}
-
-		return ALL_SPECIES
-			.filter((species) => data.states[species.id] === SPECIES_STATE.RECORDED)
-			.map((species) => ({
-				id: species.id,
-				label: species.label,
-				birdId: data.birdIds?.[species.id] ?? null,
-				supply: supplyById[species.id] ?? null,
-			}))
-			.filter((item) => item.birdId !== null)
-			.sort((a, b) => (a.supply ?? Number.MAX_SAFE_INTEGER) - (b.supply ?? Number.MAX_SAFE_INTEGER))
-			.slice(0, 3);
-
-	}, [data, supplyById]);
-
-	// Trophy placements in the archived Birder Points seasons (top 50)
-	const hallOfFame = useMemo(() => {
-
-		if (!address) { return []; }
-
-		const rows = [];
-
-		ARCHIVE_SEASONS.forEach((season) => {
-
-			const place = (season.data || [])
-				.findIndex((user) => user.address?.toLowerCase() === address);
-
-			if (place >= 0) {
-				rows.push({ seasonId: season.id, place: place + 1 });
-			}
-
-		});
-
-		return rows;
-
-	}, [address]);
+	// Trophy placements in the archived Birder Points seasons
+	const hallOfFame = useMemo(
+		() => hallOfFameForAddress(address),
+		[address]);
 
 	// ---- Not enough information to show a profile ----
 
@@ -493,7 +441,7 @@ const Profile = () => {
 					<AccountAvatar
 						address={address}
 						name={name || undefined}
-						rarestBirdId={rareFinds[0]?.birdId ?? data?.rarestBirdId}
+						rarestBirdId={data?.rarestBirdId}
 						size={96} />
 					<div className="profile-header__info">
 						<h1 className="profile-name">{name || shortAddress(address)}</h1>
@@ -595,10 +543,6 @@ const Profile = () => {
 										onChange={(event) => setSearch(event.target.value)} />
 								</div>
 
-								<p className="profile-note">
-									{"Filled tiles are recorded. Silhouettes are not recorded yet."}
-								</p>
-
 							<div aria-live="polite" className="mb-3">
 								{selected &&
 									<span className="visually-hidden">
@@ -639,55 +583,59 @@ const Profile = () => {
 								}
 								<b className="profile-side-title">{"Flock progress"}</b>
 								<FlockProgress states={data.states} />
+
+								<b className="profile-side-title profile-side-title--spaced">{"Hall of Fame"}</b>
+								{hallOfFame.length === 0 &&
+									<div className="profile-muted-list">{"No Hall of Fame placements yet."}</div>
+								}
+								{hallOfFame.length > 0 &&
+									<div className="hall-of-fame-list">
+										{hallOfFame.map((trophy) => {
+
+											const season = ARCHIVE_SEASONS
+												.find((item) => item.id === trophy.seasonId);
+
+											return (
+												<a
+													key={trophy.tokenId}
+													className="hall-of-fame-trophy"
+													href={`https://opensea.io/item/base/${HALL_OF_FAME_CONTRACT_ADDRESS}/${trophy.tokenId}`}
+													target="_blank"
+													rel="noopener noreferrer nofollow"
+													title={`${trophy.species} trophy, ${placeLabel(trophy.place)} place (Season ${trophy.seasonId})`}>
+													<img
+														className="hall-of-fame-trophy__art"
+														src={hallOfFameArtSrc(trophy)}
+														alt=""
+														loading="lazy" />
+													<span className="hall-of-fame-trophy__info">
+														<span className="hall-of-fame-trophy__title">
+															{`${placeLabel(trophy.place)} place · Season ${trophy.seasonId}`}
+														</span>
+														<span className="hall-of-fame-trophy__meta">
+															{`${season ? season.title : trophy.species} · ${trophy.points.toLocaleString()} pts`}
+														</span>
+													</span>
+												</a>
+											);
+
+										})}
+									</div>
+								}
 							</div>
 
 						</div>
 
-						<div className="profile-bottom-grid">
-
-							<div className="profile-panel">
-								<b className="profile-panel-title">{"Rarest finds"}</b>
-								{rareFinds.length === 0 &&
-									<div className="profile-muted-list">{"No rare finds yet."}</div>
-								}
-								{rareFinds.length > 0 &&
-									<div className="profile-rare-tiles">
-										{rareFinds.map((find) => (
-											<RareTile
-												key={find.birdId}
-												birdId={find.birdId}
-												label={find.label ?
-													`${find.label} (1 of ${find.supply ?? "?"})` :
-													"Rarest bird"} />
-										))}
-										</div>
-								}
+						<div className="profile-panel profile-recent-panel">
+							<b className="profile-panel-title">{"Recent activity"}</b>
+							<div className="profile-muted-list">
+								{data.events.length === 0 && "No activity yet."}
+								{data.events.slice(0, 5).map((event, index) => (
+									<div key={`${event.season}-${event.speciesId}-${index}`}>
+										{`Recorded ${SPECIES_LABELS[event.speciesId] ?? `species ${event.speciesId}`} · ${dayjs(event.timestamp).format("MMM D, YYYY")}`}
+									</div>
+								))}
 							</div>
-
-							<div className="profile-panel">
-								<b className="profile-panel-title">{"Recent activity"}</b>
-								<div className="profile-muted-list">
-									{data.events.length === 0 && "No activity yet."}
-									{data.events.slice(0, 5).map((event, index) => (
-										<div key={`${event.season}-${event.speciesId}-${index}`}>
-											{`Recorded ${SPECIES_LABELS[event.speciesId] ?? `species ${event.speciesId}`} · ${dayjs(event.timestamp).format("MMM D, YYYY")}`}
-										</div>
-									))}
-								</div>
-							</div>
-
-							<div className="profile-panel">
-								<b className="profile-panel-title">{"Hall of Fame"}</b>
-								<div className="profile-muted-list">
-									{hallOfFame.length === 0 && "No Hall of Fame placements yet."}
-									{hallOfFame.map((row) => (
-										<div key={row.seasonId}>
-											{`Season ${row.seasonId} trophy, place #${row.place}`}
-										</div>
-									))}
-								</div>
-							</div>
-
 						</div>
 
 						<h2 className="mt-4">{"Season history"}</h2>

@@ -4,6 +4,7 @@ import { Col, Row, Table } from "react-bootstrap";
 import { useWalletContext } from "../contexts/wallet";
 
 import useDailyStreaksActive from "../hooks/useDailyStreaksActive";
+import useRarestBirdIds from "../hooks/useRarestBirdIds";
 
 import AccountOwner from "./AccountOwner";
 
@@ -12,6 +13,8 @@ const LeaderboardTabDailyStreakActive = () => {
 	const { account } = useWalletContext();
 
 	const { data } = useDailyStreaksActive({ account });
+
+	const rarestBirdIds = useRarestBirdIds({ account });
 
 	const isCurrentUser = (user) => Boolean(
 		account && user.address.toLowerCase() === account.toLowerCase(),
@@ -29,7 +32,7 @@ const LeaderboardTabDailyStreakActive = () => {
 							<thead>
 								<tr>
 									<th scope="col">{"#"}</th>
-									<th scope="col">{"Account"}</th>
+									<th scope="col">{"Birder"}</th>
 									<th scope="col">{"Daily Streak"}</th>
 								</tr>
 							</thead>
@@ -48,7 +51,11 @@ const LeaderboardTabDailyStreakActive = () => {
 											}
 										</td>
 										<td>
-											<AccountOwner user={{ address: user.address }} />
+											<AccountOwner
+												user={{
+													address: user.address,
+													rarestBirdId: rarestBirdIds?.[user.address.toLowerCase()],
+												}} />
 										</td>
 										<td>
 											{user.login_streak}

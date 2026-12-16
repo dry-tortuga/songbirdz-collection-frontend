@@ -12,7 +12,7 @@ import PaginationControls from "./PaginationControls";
 import "./LeaderboardTable.css";
 
 // Birder Points table (used by the read-only season archive)
-const LeaderboardTable = ({ users }) => {
+const LeaderboardTable = ({ users, rarestBirdIds }) => {
 
 	const { account } = useWalletContext();
 
@@ -28,7 +28,7 @@ const LeaderboardTable = ({ users }) => {
 				<thead>
 					<tr>
 						<th scope="col">{"#"}</th>
-						<th scope="col">{"Account"}</th>
+						<th scope="col">{"Birder"}</th>
 						<th scope="col">{"Birder Points"}</th>
 					</tr>
 				</thead>
@@ -49,7 +49,11 @@ const LeaderboardTable = ({ users }) => {
 								}
 							</td>
 							<td>
-								<AccountOwner user={{ address: user.address }} />
+								<AccountOwner
+									user={{
+										address: user.address,
+										rarestBirdId: rarestBirdIds?.[user.address.toLowerCase()],
+									}} />
 							</td>
 							<td>{user.total}</td>
 						</tr>
@@ -67,6 +71,7 @@ LeaderboardTable.propTypes = {
 		address: PropTypes.string.isRequired,
 		total: PropTypes.number.isRequired,
 	})).isRequired,
+	rarestBirdIds: PropTypes.objectOf(PropTypes.number),
 };
 
 export default LeaderboardTable;

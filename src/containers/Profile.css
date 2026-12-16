@@ -173,6 +173,10 @@
 	margin-bottom: 10px;
 }
 
+.profile-side-title--spaced {
+	margin-top: 24px;
+}
+
 .flock-row {
 	margin-bottom: 10px;
 }
@@ -201,11 +205,8 @@
 
 /* ---- Bottom panels ---- */
 
-.profile-bottom-grid {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 26px;
-	align-items: start;
+.profile-recent-panel {
+	max-width: 560px;
 	margin-top: 26px;
 }
 
@@ -222,27 +223,61 @@
 	line-height: 1.9;
 }
 
-.profile-rare-tiles {
+/* ---- Hall of Fame trophies ---- */
+
+.hall-of-fame-list {
 	display: flex;
+	flex-direction: column;
 	gap: 8px;
 	margin-top: 8px;
 }
 
-.rare-tile {
-	width: 56px;
-	height: 56px;
-	padding: 0;
-	overflow: hidden;
-	border: 2px solid #b8860b;
+.hall-of-fame-trophy {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 8px;
+	border: 2px solid #333;
 	border-radius: 6px;
-	background: #e6e6ec;
+	background: #fff;
+	color: #333;
+	text-decoration: none;
 }
 
-.rare-tile img {
+.hall-of-fame-trophy:hover,
+.hall-of-fame-trophy:focus-visible {
+	background: #fff8e1;
+	color: #333;
+}
+
+.hall-of-fame-trophy__art {
 	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
+	flex-shrink: 0;
+	width: 48px;
+	height: 48px;
+	border: 2px solid #b8860b;
+	border-radius: 6px;
+	background: #f2c94c;
+}
+
+.hall-of-fame-trophy__info {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.4;
+	min-width: 0;
+}
+
+.hall-of-fame-trophy__title {
+	font-weight: 700;
+	font-size: 14px;
+}
+
+.hall-of-fame-trophy__meta {
+	font-size: 13px;
+	color: #5f6670;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 /* ---- Season history ---- */
@@ -499,7 +534,6 @@
 @media (max-width: 991px) {
 
 	.profile-main-grid,
-	.profile-bottom-grid,
 	.profile-stats {
 		grid-template-columns: 1fr;
 	}
@@ -509,10 +543,6 @@
 @media (min-width: 768px) and (max-width: 991px) {
 
 	.profile-stats {
-		grid-template-columns: repeat(2, 1fr);
-	}
-
-	.profile-bottom-grid {
 		grid-template-columns: repeat(2, 1fr);
 	}
 

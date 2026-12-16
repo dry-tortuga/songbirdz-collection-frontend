@@ -86,7 +86,7 @@ export const ARCHIVE_SEASONS = [{
 }, {
 	id: 8,
 	title: "Big Onchain Spring 2.0",
-	dates: "March 1st, 2026 to May 31st, 2026 (11 PM UTC)",
+	dates: "March 1st, 2026 to May 31st, 2026",
 	data: season8,
 	prizes: [
 		"Top 10: 0.15 ETH split amongst the top 10 (% based on Birder Points)",

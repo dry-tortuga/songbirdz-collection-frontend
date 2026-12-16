@@ -2,7 +2,10 @@ import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button, Container, Nav, Navbar } from "react-bootstrap";
 
-import ConnectWalletButton from "./ConnectWalletButton";
+import DailyStreakIndicator from "./DailyStreakIndicator";
+import ProfileMenu from "./ProfileMenu";
+
+import { useWalletContext } from "../contexts/wallet";
 
 import homeImage1 from "../images/home1.png";
 
@@ -11,6 +14,8 @@ import "./Navbar.css";
 const NavbarSB = () => {
 
 	const [expanded, setExpanded] = useState(false);
+
+	const { account } = useWalletContext();
 
 	const { key, pathname } = useLocation();
 	const navigate = useNavigate();
@@ -21,7 +26,6 @@ const NavbarSB = () => {
 	const links = [
 		{ to: "/collection?number=9&hide_already_identified=true", path: "/collection", label: "Collection" },
 		{ to: "/leaderboard", path: "/leaderboard", label: "Leaderboard" },
-		{ to: "/profile", path: "/profile", label: "My Profile" },
 		{ to: "/bird-of-the-week", path: "/bird-of-the-week", label: "Bird of the Week" },
 		{ to: "/about", path: "/about", label: "About" },
 	];
@@ -71,9 +75,24 @@ const NavbarSB = () => {
 								{link.label}
 							</Link>
 						))}
-						<ConnectWalletButton
-							className="mt-3 mt-md-0 ms-md-auto"
-							showDailyStreak />
+						{account
+							? (
+								<div className="ms-md-auto d-flex align-items-center gap-2 mt-3 mt-md-0">
+									<DailyStreakIndicator />
+									<ProfileMenu account={account} />
+								</div>
+							)
+							: (
+								<Link
+									to="/profile"
+									className="navbar-profile-placeholder ms-md-auto mt-3 mt-md-0"
+									aria-label="My Profile"
+									title="My Profile"
+									onClick={() => setExpanded(false)}>
+									<i className="fa-solid fa-user" aria-hidden="true" />
+								</Link>
+							)
+						}
 					</Nav>
 				</Navbar.Collapse>
 			</Container>

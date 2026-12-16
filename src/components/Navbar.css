@@ -7,3 +7,51 @@
 .navbar .nav-item.nav-link.active {
     border-bottom: 2px solid #4f46e5;
 }
+
+/* Logged-out corner: links to the sign-in placeholder profile page */
+.navbar-profile-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    background: #fff;
+    color: #5f6670;
+    text-decoration: none;
+}
+
+.navbar-profile-placeholder:hover,
+.navbar-profile-placeholder:focus-visible {
+    background: #f1f1f1;
+    color: #333;
+}
+
+.navbar-profile-menu .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    color: #333;
+    text-decoration: none;
+}
+
+.navbar-profile-menu .dropdown-toggle:hover,
+.navbar-profile-menu.show .dropdown-toggle {
+    border-color: #333;
+    background: #fff;
+}
+
+.navbar-profile-menu .dropdown-toggle::after {
+    margin-left: 0.45rem;
+}
+
+.navbar-profile-name {
+    font-weight: 600;
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

@@ -44,7 +44,7 @@ const LeaderboardTabLifeList = () => {
 
 	return (
 		<>
-			<div className="leaderboard-race-banner">
+			<div className="leaderboard-race-banner my-3">
 				<b>{"Race to 800"}</b>
 				<span className="race-text">
 					{completed > 0
@@ -57,7 +57,6 @@ const LeaderboardTabLifeList = () => {
 						</>
 					}
 				</span>
-				<span className="race-pill">{"Sort: species"}</span>
 			</div>
 			{!data &&
 				<div className="my-3">
@@ -118,9 +117,6 @@ const LeaderboardTabLifeList = () => {
 				</Table>
 			}
 			<PaginationControls page={page} totalPages={totalPages} onChange={setPage} />
-			<p className="leaderboard-note">
-				{"Ties go to whoever reached the count first. Every row opens the full profile."}
-			</p>
 			{me &&
 				<div className="leaderboard-you-bar">
 					<b>{"You"}</b>
