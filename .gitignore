@@ -31,9 +31,13 @@ yarn-error.log*
 private/
 public/images/
 public/audio/
+public/hall-of-fame/
+public/lifelist-xpoli-numbered/
+public/lifelist/
 
 # builds
 /static-dist
 /static-staging
+/static-build
 
 audit.js
